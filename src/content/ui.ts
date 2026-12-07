@@ -19,7 +19,7 @@ export const navigation = {
   openMenu: "Abrir menú",
   closeMenu: "Cerrar menú",
   servicesMenuLabel: "Nuestros servicios",
-  homeLabel: `${siteConfig.name}, ir al inicio`,
+  homeLabel: "ir al inicio",
 };
 
 /* ─────────────── FOOTER ─────────────── */
@@ -124,7 +124,7 @@ export const whatsappButton = {
 export const cookieBanner = {
   title: "Tu privacidad importa",
   description:
-    "Usamos cookies propias necesarias para que la web funcione y, solo si nos das permiso, cookies de análisis para mejorarla. Puedes aceptarlas, rechazarlas o elegir cuáles permites.",
+    "Usamos cookies necesarias para que la web funcione y, solo con tu permiso, de análisis para mejorarla.",
   policyLink: "Política de cookies",
   accept: "Aceptar todas",
   reject: "Rechazar",

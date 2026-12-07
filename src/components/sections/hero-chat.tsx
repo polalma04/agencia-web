@@ -92,11 +92,10 @@ export function HeroChat() {
             <div className="mx-auto mb-auto rounded-md bg-[#182229] px-2.5 py-1 text-[10px] font-medium tracking-wide text-white/60 uppercase">
               Hoy
             </div>
-            <AnimatePresence initial={false} mode="popLayout">
+            <AnimatePresence initial={false}>
               {visible.map((msg, i) => (
                 <m.div
                   key={`${i}-${msg.text}`}
-                  layout={!reduce}
                   initial={{ opacity: 0, y: 10, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, transition: { duration: 0.2 } }}
@@ -137,7 +136,7 @@ export function HeroChat() {
 
           {/* Barra de escritura */}
           <div className="flex items-center gap-2 bg-[#0b141a] px-3 pb-4" aria-hidden="true">
-            <div className="h-9 flex-1 rounded-full bg-[#1f2c34] px-4 text-[13px] leading-9 text-white/40">Mensaje</div>
+            <div className="h-9 flex-1 rounded-full bg-[#1f2c34] px-4 text-[13px] leading-9 text-white/60">Mensaje</div>
             <span className="grid size-9 place-items-center rounded-full bg-[#00a884]">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
                 <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z" />

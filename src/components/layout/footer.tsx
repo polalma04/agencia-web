@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { getActiveSocials, getWhatsAppUrl, siteConfig } from "@/config/site";
-import { footer } from "@/content/ui";
+import { footer, navigation } from "@/content/ui";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
 import { socialIcons, WhatsAppIcon } from "@/components/ui/brand-icons";
@@ -21,8 +21,9 @@ export async function Footer() {
       <Container className="py-16 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1.6fr] lg:gap-16">
           <div className="max-w-sm">
-            <Link href="/" aria-label={`${siteConfig.name}, ir al inicio`} className="inline-block rounded-xl">
+            <Link href="/" className="inline-block rounded-xl">
               <Logo id="logo-footer" />
+              <span className="sr-only">, {navigation.homeLabel}</span>
             </Link>
             <p className="mt-5 font-display text-lg leading-snug font-semibold text-fg">{siteConfig.slogan}</p>
             <p className="mt-3 text-sm leading-relaxed text-muted">{footer.description}</p>

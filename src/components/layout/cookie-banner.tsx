@@ -20,8 +20,7 @@ export function CookieBanner() {
   useEffect(() => {
     const stored = getConsent();
     if (stored) return;
-    // Pequeño retraso para no competir con la carga inicial
-    const id = window.setTimeout(() => setVisible(true), 600);
+    const id = window.setTimeout(() => setVisible(true), 0);
     return () => window.clearTimeout(id);
   }, []);
 

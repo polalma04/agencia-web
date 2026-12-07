@@ -31,6 +31,7 @@
   --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
 
   --animate-fade-up: fade-up 700ms var(--ease-out-quint) both;
+  --animate-rise: rise 700ms var(--ease-out-quint) both;
   --animate-blink: blink 1.2s ease-in-out infinite;
   --animate-float: float 6s ease-in-out infinite;
 
@@ -41,6 +42,15 @@
     }
     to {
       opacity: 1;
+      transform: none;
+    }
+  }
+  /* Solo movimiento (sin opacidad) para el texto principal: no retrasa el LCP */
+  @keyframes rise {
+    from {
+      transform: translateY(10px);
+    }
+    to {
       transform: none;
     }
   }

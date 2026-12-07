@@ -43,11 +43,11 @@ export function ServiceHero({ service }: { service: Service }) {
           </div>
           <h1
             id="service-title"
-            className="mt-6 animate-fade-up text-4xl leading-[1.04] font-extrabold tracking-[-0.03em] [animation-delay:100ms] sm:text-5xl lg:text-[3.6rem]"
+            className="mt-6 animate-rise text-4xl leading-[1.04] font-extrabold tracking-[-0.03em] [animation-delay:100ms] sm:text-5xl lg:text-[3.6rem]"
           >
             {service.hero.title}
           </h1>
-          <p className="mt-6 max-w-xl animate-fade-up text-lg leading-relaxed text-muted [animation-delay:140ms]">
+          <p className="mt-6 max-w-xl animate-rise text-lg leading-relaxed text-muted [animation-delay:140ms]">
             {service.hero.description}
           </p>
           <div className="mt-9 flex animate-fade-up flex-col gap-3 [animation-delay:180ms] sm:flex-row">

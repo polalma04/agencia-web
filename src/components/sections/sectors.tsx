@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Check } from "lucide-react";
 import { sectorsSection } from "@/content/home";
 import { Container } from "@/components/ui/container";
@@ -13,7 +13,6 @@ import { cn } from "@/lib/cn";
 /** Pestañas accesibles (flechas izquierda/derecha, Inicio, Fin). */
 export function Sectors() {
   const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
   const list = sectorsSection.sectors;
   const sector = list[active];
@@ -65,14 +64,13 @@ export function Sectors() {
                   i === active ? "text-bg" : "text-muted hover:text-fg",
                 )}
               >
-                {i === active && (
-                  <m.span
-                    layoutId="sector-pill"
-                    transition={reduce ? { duration: 0 } : { type: "spring", duration: 0.4, bounce: 0.15 }}
-                    className="absolute inset-0 rounded-full bg-fg"
-                    aria-hidden="true"
-                  />
-                )}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-0 rounded-full bg-fg transition-[opacity,transform] duration-200 ease-out",
+                    i === active ? "scale-100 opacity-100" : "scale-95 opacity-0",
+                  )}
+                />
                 <span className="relative flex items-center gap-2">
                   <Icon name={s.icon} size={16} />
                   {s.label}

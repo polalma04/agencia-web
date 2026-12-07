@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Web de la agencia
 
-## Getting Started
-
-First, run the development server:
+Sitio web en **Next.js 16 (App Router) + TypeScript + Tailwind CSS 4 + Framer Motion**, listo para desplegar gratis en Vercel.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # build de producción
+npm start        # sirve el build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 1. Cambiar el nombre y los datos (1 minuto)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Todo está en **`src/config/site.ts`**:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Campo | Qué cambia |
+| --- | --- |
+| `name` | Nombre en el logo, títulos, SEO, footer, textos y páginas legales |
+| `initials` | Siglas del logo y del favicon (vacío = se calculan solas) |
+| `slogan`, `description` | Eslogan y descripción para Google y redes |
+| `contact` | Email, teléfono, ciudad y horario |
+| `whatsapp` | Número (formato `34600000000`) y mensaje predefinido |
+| `social` | Redes sociales (deja `""` para ocultar una) |
+| `legal` | Titular, NIF y dirección para las páginas legales |
 
-## Learn More
+El logotipo, el favicon (`/icon`) y la imagen para redes (`/opengraph-image`) se generan solos a partir de estos datos.
 
-To learn more about Next.js, take a look at the following resources:
+## 2. Editar textos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Los componentes no contienen textos. Todo está en `src/content/`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `home.ts`: hero, cifras, proceso, sectores, **precios**, testimonios, FAQ y CTA
+- `services.ts`: los 5 servicios (tarjetas y páginas `/servicios/[slug]`)
+- `demo.ts`: guion del chat de la demo interactiva
+- `ui.ts`: menú, footer, formulario, banner de cookies, botón de WhatsApp y 404
+- `legal.ts`: aviso legal, privacidad y cookies
 
-## Deploy on Vercel
+> ⚠️ **Contenido provisional que debes revisar antes de publicar**
+> - Cifras de la barra de confianza (`trustBar.provisional`)
+> - Testimonios (`testimonialsSection.placeholder`): mientras sea `true`, se ve la etiqueta "Ejemplo"
+> - Métricas de los casos por sector (marcadas como "Resultado orientativo")
+> - Textos legales (muestran un aviso amarillo hasta que los revises)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 3. Conectar el formulario de contacto (gratis con Formspree)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Crea una cuenta en <https://formspree.io> y un formulario nuevo. El plan gratuito incluye 50 envíos al mes.
+2. Copia su endpoint, del tipo `https://formspree.io/f/abcdwxyz`.
+3. En local: copia `.env.example` como `.env.local` y pon `NEXT_PUBLIC_FORM_ENDPOINT=...`.
+4. En Vercel: añade la misma variable en *Settings → Environment Variables* y vuelve a desplegar.
+
+Sin la variable, el formulario sigue funcionando: abre el correo del visitante con el mensaje ya redactado. Incluye validación, un campo trampa anti-spam y casilla de privacidad.
+
+## 4. Desplegar en Vercel
+
+1. Sube el proyecto a un repositorio de GitHub.
+2. Entra en <https://vercel.com>, pulsa **Add New → Project** e importa el repositorio. Detecta Next.js solo.
+3. Añade las variables de `.env.example` y pulsa **Deploy**.
+4. En **Settings → Domains**, conecta tu dominio y pon esa URL en `NEXT_PUBLIC_SITE_URL`.
+
+## Estructura
+
+```
+src/
+├─ config/site.ts        ← nombre, contacto, redes
+├─ content/              ← todos los textos
+├─ app/                  ← páginas, sitemap, robots, icono, OG
+├─ components/
+│  ├─ layout/            ← header, footer, cookies, WhatsApp
+│  ├─ sections/          ← secciones de la home
+│  ├─ service/           ← plantilla de páginas de servicio
+│  └─ ui/                ← botón, logo, iconos, acordeón…
+├─ lib/                  ← consentimiento de cookies, schema.org
+└─ proxy.ts              ← 404 real para servicios inexistentes
+```
+
+## Cookies y analítica
+
+El consentimiento se guarda en `localStorage`. Para cargar una herramienta de analítica solo con permiso, usa `getConsent()?.analytics` y `onConsentChange()` de `src/lib/consent.ts`. Si añades analítica, actualiza `src/content/legal.ts`.

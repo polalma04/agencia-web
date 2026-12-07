@@ -27,12 +27,12 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="mt-6 animate-fade-up text-[2.6rem] leading-[1.02] font-extrabold tracking-[-0.028em] [animation-delay:60ms] sm:text-6xl lg:text-[4.1rem]"
+            className="mt-6 animate-rise text-[2.6rem] leading-[1.02] font-extrabold tracking-[-0.028em] [animation-delay:60ms] sm:text-6xl lg:text-[4.1rem]"
           >
             {hero.titleStart} <span className="text-gradient">{hero.titleHighlight}</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl animate-fade-up text-base leading-relaxed text-muted [animation-delay:120ms] sm:text-lg lg:mx-0">
+          <p className="mx-auto mt-6 max-w-xl animate-rise text-base leading-relaxed text-muted [animation-delay:120ms] sm:text-lg lg:mx-0">
             {hero.description}
           </p>
 

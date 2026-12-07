@@ -89,8 +89,9 @@ export function Header() {
         )}
       >
         <Container className="flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
-          <Link href="/" aria-label={navigation.homeLabel} className="press -m-1 rounded-xl p-1">
+          <Link href="/" className="press -m-1 rounded-xl p-1">
             <Logo id="logo-header" />
+            <span className="sr-only">, {navigation.homeLabel}</span>
           </Link>
 
           {/* Navegación de escritorio */}

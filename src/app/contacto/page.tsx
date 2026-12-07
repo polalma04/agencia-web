@@ -26,10 +26,10 @@ export default function ContactPage() {
       <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <Eyebrow className="animate-fade-up">{t.eyebrow}</Eyebrow>
-          <h1 id="contacto-page-title" className="mt-4 animate-fade-up text-4xl leading-[1.04] font-extrabold tracking-[-0.03em] [animation-delay:60ms] sm:text-5xl lg:text-6xl">
+          <h1 id="contacto-page-title" className="mt-4 animate-rise text-4xl leading-[1.04] font-extrabold tracking-[-0.03em] [animation-delay:60ms] sm:text-5xl lg:text-6xl">
             {t.title}
           </h1>
-          <p className="mt-5 max-w-lg animate-fade-up text-lg leading-relaxed text-muted [animation-delay:120ms]">{t.description}</p>
+          <p className="mt-5 max-w-lg animate-rise text-lg leading-relaxed text-muted [animation-delay:120ms]">{t.description}</p>
 
           <div className="mt-10 max-w-sm animate-fade-up [animation-delay:180ms]">
             <h2 className="mb-2 px-3 font-mono text-[11px] font-medium tracking-[0.14em] text-subtle uppercase">{t.channelsTitle}</h2>
@@ -44,7 +44,7 @@ export default function ContactPage() {
             </ul>
           </div>
         </div>
-        <div className="animate-fade-up [animation-delay:150ms]">
+        <div className="animate-rise">
           <ContactForm />
         </div>
       </Container>
