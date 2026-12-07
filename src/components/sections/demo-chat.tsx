@@ -5,7 +5,6 @@ import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { RotateCcw, SendHorizontal } from "lucide-react";
 import { demoScripts, demoUi, type DemoScript } from "@/content/demo";
 import { siteConfig } from "@/config/site";
-import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/cn";
 
 type Msg = { id: number; from: "bot" | "user"; text: string };
@@ -21,7 +20,7 @@ function matchNode(script: DemoScript, text: string) {
 }
 
 /** Widget de chat simulado con respuestas predefinidas (sin IA real). */
-export function DemoChat() {
+export function DemoChat({ points = [] }: { points?: string[] }) {
   const reduce = useReducedMotion();
   const [scriptId, setScriptId] = useState(demoScripts[0].id);
   const script = demoScripts.find((s) => s.id === scriptId)!;
@@ -97,79 +96,86 @@ export function DemoChat() {
     timers.current.push(window.setTimeout(() => playNode(script, target), reduce ? 0 : 350));
   };
 
-  return (
-    <div className="relative">
-      <div
-        aria-hidden="true"
-        className="absolute -inset-8 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(255_107_74/0.18),transparent)] blur-2xl"
-      />
+  const lanes = ["var(--lane-2)", "var(--lane-3)", "var(--lane-4)", "var(--lane-1)"];
 
-      {/* Selector de sector */}
-      <div role="group" aria-label={demoUi.sectorLabel} className="mb-4 flex flex-wrap justify-center gap-2 lg:justify-start">
-        {demoScripts.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            aria-pressed={s.id === scriptId}
-            onClick={() => changeSector(s.id)}
-            className={cn(
-              "press flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium",
-              s.id === scriptId
-                ? "bg-fg text-bg"
-                : "bg-white/[0.04] text-muted shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] hover:text-fg",
-            )}
-          >
-            <Icon name={s.icon} size={16} />
-            {s.label}
-          </button>
-        ))}
+  return (
+    <div className="sheet-lift grid overflow-hidden rounded-card lg:grid-cols-12">
+      {/* Sectores: una pila de estuches; el elegido sale de la pila */}
+      <div className="flex flex-col gap-8 border-b border-rule bg-paper-2 p-6 sm:p-8 lg:col-span-4 lg:border-r lg:border-b-0">
+        <div role="group" aria-label={demoUi.sectorLabel} className="flex flex-col gap-2">
+          <p className="mb-1 text-sm text-muted">{demoUi.sectorLabel}</p>
+          {demoScripts.map((s, i) => {
+            const active = s.id === scriptId;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => changeSector(s.id)}
+                className={cn(
+                  "group flex min-h-12 items-center gap-4 rounded-inner py-1 pr-4 text-left transition-[transform,background-color] duration-[var(--dur-short)] ease-[var(--ease-out)]",
+                  active ? "translate-x-2 bg-sheet" : "hover:bg-paper-3",
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className="clip h-8 w-2 shrink-0"
+                  style={{ "--c": lanes[i % lanes.length] } as React.CSSProperties}
+                />
+                <span className="flex min-w-0 flex-1 items-baseline justify-between gap-3">
+                  <span className="font-medium text-ink">{s.label}</span>
+                  <span className="truncate text-sm text-muted">{s.businessName}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        {points.length > 0 && (
+          <ul className="mt-auto grid gap-3 border-t border-rule pt-6 text-ink-2">
+            {points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        )}
       </div>
 
-      {/* Ventana de chat */}
-      <div className="overflow-hidden rounded-[1.75rem] bg-surface shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08),0_30px_70px_-20px_rgb(0_0_0/0.8)]">
-        {/* Cabecera */}
-        <div className="flex items-center gap-3 border-b border-white/[0.06] bg-surface-2/70 px-4 py-3.5 sm:px-5">
-          <span className="relative grid size-10 place-items-center rounded-full bg-gradient-to-br from-accent to-amber text-bg">
-            <Icon name={script.icon} size={18} />
-            <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full bg-whatsapp ring-2 ring-surface-2" aria-hidden="true" />
-          </span>
+      {/* Conversación */}
+      <div className="flex min-w-0 flex-col lg:col-span-8">
+        <div className="flex items-center gap-3 border-b border-rule px-5 py-4 sm:px-6">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold">{script.businessName}</p>
-            <p className="truncate text-xs text-muted">{demoUi.online}</p>
+            <p className="truncate font-medium text-ink">{script.businessName}</p>
+            <p className="truncate text-sm text-muted">{demoUi.online}</p>
           </div>
           <button
             type="button"
             onClick={() => start(script)}
             aria-label={demoUi.restart}
             title={demoUi.restart}
-            className="press grid size-10 place-items-center rounded-full text-muted hover:bg-white/[0.06] hover:text-fg"
+            className="press grid size-11 place-items-center rounded-pill text-muted hover:bg-paper-2 hover:text-ink"
           >
             <RotateCcw size={17} aria-hidden="true" />
           </button>
         </div>
 
-        {/* Mensajes */}
         <div
           ref={logRef}
           role="log"
           aria-live="polite"
           aria-label={`Conversación con ${script.businessName}`}
-          className="flex h-[23rem] flex-col gap-2.5 overflow-y-auto overscroll-contain px-4 py-5 sm:h-[25rem] sm:px-5"
+          className="timegrid flex h-[26rem] flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-5 [--row:48px] sm:h-[30rem] sm:px-6"
         >
           <AnimatePresence initial={false}>
             {messages.map((msg) => (
               <m.div
                 key={msg.id}
-                initial={{ opacity: 0, y: 8, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ type: "spring", duration: 0.35, bounce: 0.1 }}
-                style={{ transformOrigin: msg.from === "bot" ? "bottom left" : "bottom right" }}
+                initial={reduce ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                 className={cn(
-                  "max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line",
-                  msg.from === "bot"
-                    ? "mr-auto rounded-bl-md bg-surface-2 text-fg shadow-[inset_0_0_0_1px_rgb(255_255_255/0.05)]"
-                    : "ml-auto rounded-br-md bg-accent font-medium text-bg",
+                  "clip max-w-[85%] px-3.5 py-2.5 leading-relaxed whitespace-pre-line text-ink sm:max-w-[70%]",
+                  msg.from === "bot" ? "mr-auto" : "ml-auto",
                 )}
+                style={{ "--c": msg.from === "bot" ? "var(--lane-2)" : "var(--lane-1)" } as React.CSSProperties}
               >
                 <span className="sr-only">{msg.from === "bot" ? "Asistente: " : "Tú: "}</span>
                 {msg.text}
@@ -178,10 +184,10 @@ export function DemoChat() {
           </AnimatePresence>
 
           {typing && (
-            <div className="mr-auto flex gap-1 rounded-2xl rounded-bl-md bg-surface-2 px-4 py-3.5" role="status">
+            <div className="clip mr-auto flex gap-1 px-4 py-3.5" role="status" style={{ "--c": "var(--lane-2)" } as React.CSSProperties}>
               <span className="sr-only">{demoUi.typing}</span>
               {[0, 1, 2].map((d) => (
-                <span key={d} aria-hidden="true" className="size-1.5 animate-blink rounded-full bg-muted" style={{ animationDelay: `${d * 160}ms` }} />
+                <span key={d} aria-hidden="true" className="size-1.5 rounded-full bg-muted" style={{ opacity: 0.4 + d * 0.25 }} />
               ))}
             </div>
           )}
@@ -190,7 +196,7 @@ export function DemoChat() {
             <m.div
               initial={reduce ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="mt-1 flex flex-wrap justify-end gap-2"
             >
               {options.map((opt) => (
@@ -198,7 +204,7 @@ export function DemoChat() {
                   key={opt.label}
                   type="button"
                   onClick={() => send(opt.label, opt.next)}
-                  className="press rounded-full bg-accent-soft px-3.5 py-2 text-sm font-medium text-accent shadow-[inset_0_0_0_1px_rgb(255_107_74/0.35)] hover:bg-accent hover:text-bg"
+                  className="press pill min-h-11 px-4 text-[0.9375rem] font-medium text-accent hover:bg-paper-2"
                 >
                   {opt.label}
                 </button>
@@ -207,14 +213,13 @@ export function DemoChat() {
           )}
         </div>
 
-        {/* Entrada de texto */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
             send(input);
             setInput("");
           }}
-          className="flex items-center gap-2 border-t border-white/[0.06] p-3"
+          className="flex items-center gap-2 border-t border-rule p-3 sm:p-4"
         >
           <label htmlFor="demo-input" className="sr-only">
             {demoUi.inputPlaceholder}
@@ -226,21 +231,23 @@ export function DemoChat() {
             placeholder={demoUi.inputPlaceholder}
             autoComplete="off"
             maxLength={200}
-            className="h-11 min-w-0 flex-1 rounded-full bg-white/[0.04] px-4 text-[16px] text-fg placeholder:text-subtle focus:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 sm:text-sm"
+            className="h-12 min-w-0 flex-1 rounded-pill border border-muted bg-paper px-5 text-base text-ink outline-2 -outline-offset-3 outline-transparent placeholder:text-muted focus-visible:outline-focus"
           />
           <button
             type="submit"
             aria-label={demoUi.send}
             disabled={!input.trim() || typing}
-            className="press grid size-11 shrink-0 place-items-center rounded-full bg-accent text-bg hover:bg-accent-hover disabled:opacity-40"
+            className="group rec size-12 disabled:cursor-not-allowed disabled:opacity-55"
           >
-            <SendHorizontal size={18} aria-hidden="true" />
+            <span className="rec__cap size-10">
+              <SendHorizontal size={17} aria-hidden="true" />
+            </span>
           </button>
         </form>
+        <p className="border-t border-rule px-5 py-3 text-sm text-muted sm:px-6">
+          {demoUi.poweredBy} <span className="font-medium text-ink-2">{siteConfig.name}</span>
+        </p>
       </div>
-      <p className="mt-3 text-center text-xs text-subtle lg:text-left">
-        {demoUi.poweredBy} <span className="font-semibold text-muted">{siteConfig.name}</span>
-      </p>
     </div>
   );
 }

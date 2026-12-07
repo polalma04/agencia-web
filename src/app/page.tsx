@@ -26,8 +26,8 @@ export default function HomePage() {
       <JsonLd data={[servicesListSchema(services), faqSchema(faqSection.items)]} />
       <Hero />
       <TrustBar />
-      <Services />
       <Demo />
+      <Services />
       <Process />
       <Sectors />
       <Pricing />

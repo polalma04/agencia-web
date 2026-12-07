@@ -36,10 +36,12 @@ Los componentes no contienen textos. Todo está en `src/content/`:
 - `legal.ts`: aviso legal, privacidad y cookies
 
 > ⚠️ **Contenido provisional que debes revisar antes de publicar**
-> - Cifras de la barra de confianza (`trustBar.provisional`)
-> - Testimonios (`testimonialsSection.placeholder`): mientras sea `true`, se ve la etiqueta "Ejemplo"
-> - Métricas de los casos por sector (marcadas como "Resultado orientativo")
-> - Textos legales (muestran un aviso amarillo hasta que los revises)
+> - Cifras de la barra de confianza (`trustBar.provisional`): **ocultas** mientras sea `true`. Pon datos reales y cámbialo a `false` para mostrarlas.
+> - Testimonios (`testimonialsSection.placeholder`): **ocultos** mientras sea `true`. Sustitúyelos por opiniones reales (con permiso) y cámbialo a `false`.
+> - Las citas y métricas de ejemplo de cada sector siguen en `home.ts`, pero no se muestran.
+> - Textos legales (muestran un aviso hasta que los revises)
+
+> 🎨 **Diseño:** sistema rehecho con la skill Hallmark (tema "Bloom": papel cálido, tinta oscura, un único acento terracota). Los colores, tipos y espaciados están en `src/app/tokens.css`; los registros del rediseño, en `.hallmark/`.
 
 ## 3. Conectar el formulario de contacto (gratis con Formspree)
 

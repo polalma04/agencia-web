@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getInitials } from "@/config/site";
+import { brandColors as c } from "@/lib/brand-colors";
 
 /** Favicon generado a partir de las siglas de `siteConfig`. */
 export const size = { width: 64, height: 64 };
@@ -16,11 +17,11 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #FF6B4A, #FFB054)",
-          borderRadius: 16,
-          color: "#0B0D17",
+          background: `radial-gradient(circle at 50% 20%, ${c.rubberHi}, ${c.rubber})`,
+          borderRadius: 32,
+          color: c.accentInk,
           fontSize: initials.length > 2 ? 22 : 28,
-          fontWeight: 800,
+          fontWeight: 600,
           letterSpacing: -1,
         }}
       >

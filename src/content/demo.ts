@@ -31,7 +31,7 @@ export const demoUi = {
   send: "Enviar",
   restart: "Reiniciar conversación",
   typing: "El asistente está escribiendo",
-  online: "En línea · responde al instante",
+  online: "En línea, responde al instante",
   sectorLabel: "Elige un sector",
   poweredBy: "Asistente creado por",
 };

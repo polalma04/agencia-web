@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Familjen_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { Providers } from "@/components/layout/providers";
@@ -9,17 +9,12 @@ import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { CookieBanner } from "@/components/layout/cookie-banner";
 import { JsonLd } from "@/components/ui/json-ld";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
+import { brandColors } from "@/lib/brand-colors";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const familjen = Familjen_Grotesk({
+  variable: "--font-familjen",
   subsets: ["latin"],
-  axes: ["opsz"],
-  display: "swap",
-});
-
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -56,13 +51,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0D17",
-  colorScheme: "dark",
+  themeColor: brandColors.paper,
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${bricolage.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="es" className={`${familjen.variable} ${geistMono.variable}`}>
       <body className="min-h-dvh overflow-x-clip">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <Providers>

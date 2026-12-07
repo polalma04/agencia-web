@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Clock, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { contactPage as t } from "@/content/ui";
 import { breadcrumbSchema } from "@/lib/schema";
 import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Eyebrow } from "@/components/ui/section-heading";
 import { ContactForm } from "@/components/sections/contact-form";
 import { ContactChannels } from "@/components/sections/final-cta";
 
@@ -17,36 +15,33 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section aria-labelledby="contacto-page-title" className="relative isolate overflow-hidden pt-28 pb-24 sm:pt-36">
+    <section aria-labelledby="contacto-page-title" className="pt-32 pb-[var(--section-gap-s)] sm:pt-40">
       <JsonLd data={breadcrumbSchema([{ name: "Inicio", path: "/" }, { name: t.seo.title, path: "/contacto" }])} />
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_70%_50%_at_30%_0%,black,transparent)]" />
-        <div className="absolute -top-40 -left-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(closest-side,rgb(255_107_74/0.18),transparent)]" />
-      </div>
-      <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div>
-          <Eyebrow className="animate-fade-up">{t.eyebrow}</Eyebrow>
-          <h1 id="contacto-page-title" className="mt-4 animate-rise text-4xl leading-[1.04] font-extrabold tracking-[-0.03em] [animation-delay:60ms] sm:text-5xl lg:text-6xl">
+      <Container className="grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+        <div className="flex flex-col gap-6 lg:col-span-5">
+          <h1 id="contacto-page-title" className="max-w-[14ch] text-[length:var(--text-display-s)]">
             {t.title}
           </h1>
-          <p className="mt-5 max-w-lg animate-rise text-lg leading-relaxed text-muted [animation-delay:120ms]">{t.description}</p>
+          <p className="lead text-ink-2">{t.description}</p>
 
-          <div className="mt-10 max-w-sm animate-fade-up [animation-delay:180ms]">
-            <h2 className="mb-2 px-3 font-mono text-[11px] font-medium tracking-[0.14em] text-subtle uppercase">{t.channelsTitle}</h2>
+          <div className="mt-6">
+            <h2 className="mb-3 text-sm font-medium tracking-normal text-muted">{t.channelsTitle}</h2>
             <ContactChannels />
-            <ul className="mt-2 grid gap-2 px-3 text-sm text-muted">
-              <li className="flex items-center gap-3 py-2">
-                <Clock size={16} aria-hidden="true" /> {t.channels.phone.description}
-              </li>
-              <li className="flex items-center gap-3 py-2">
-                <MapPin size={16} aria-hidden="true" /> {siteConfig.contact.city} · {t.channels.location.description}
-              </li>
-            </ul>
+            <dl className="mt-6 grid gap-3 text-sm">
+              <div>
+                <dt className="text-muted">Horario</dt>
+                <dd className="m-0 text-ink-2">{t.channels.phone.description}</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Dónde estamos</dt>
+                <dd className="m-0 text-ink-2">
+                  {siteConfig.contact.city}, {t.channels.location.description}
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
-        <div className="animate-rise">
-          <ContactForm />
-        </div>
+        <ContactForm className="lg:col-span-7" />
       </Container>
     </section>
   );

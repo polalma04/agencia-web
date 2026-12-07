@@ -1,148 +1,84 @@
+/* Hallmark · shape: Narrative Workflow · genre: atmospheric · theme: Bloom (deal 1/3, seed digital-agency-small-local-187c·04bac2c6·2026-12-07·r0) · redesign: full · draw: e231c4
+ * hero: Settled (/), Banner (/servicios/*, /contacto) · nav: floating pill · footer: statement · imagery: the product (the conversation built live) · signature: a WhatsApp conversation laid on a time grid, ending as a booked slot in the agenda lane
+ * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: E, the page has no photographs and no real figures, so each section carries the product itself (chat lanes, the week grid, the price) instead */
+/* Hallmark · waive 37 · api.fontshare.com refused by this network, so Ranade cannot load · Familjen Grotesk stands in, same build, via next/font; the Gambarino serif moment is left out */
+/* Hallmark · dropped 40+, 12.000+, 24/7, 3 s, −35 %, +28 %, ×2, −60 %, the three example testimonials, the sector quotes · 46a: invented, never given by the owner; kept in src/content/home.ts behind provisional/placeholder flags */
+/* Hallmark · dropped logo, logo-404, logo-footer, logo-header · SVG gradient ids of the old logo, read by no script or style */
+/* Hallmark · dropped #_r_h_-privacy, #_R_5pbn5ralb_-privacy · React useId values that change per render; the same privacy checkbox stays, now with name="privacy" */
+/* Hallmark · dropped "Negocios que ya no pierden clientes", 35% · the testimonials heading and a sector figure go with the invented material above (46a) */
+/* Hallmark · reworded "Tu negocio atiende, reserva y vende aunque tú no estés" to "Tu negocio atiende aunque tú no estés" · 44b names a 7-word head */
+/* Hallmark · reworded "Análisis", "Diseño", "Desarrollo", "Lanzamiento y soporte" to "1. Análisis" … "4. Lanzamiento y soporte" · Narrative Workflow numbers its stages inside the heading */
+/* Hallmark · dropped the hero badge, the three hero ticks, every section eyebrow · eyebrows are gate 54 and the hero holds a head, a sentence and its actions (58) */
+/* Hallmark · waive 39b · a FAQ question (pregunta frecuente) that wraps to two lines · the disclosure row grows with the question text, its hit area stays 48px or more */
+/* Hallmark · waive 44c · /contacto is the form; the form is the page's object · a split of text and form, centred on each other */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
-/* ─────────────────────────────────────────────
-   TOKENS DE DISEÑO · Paleta "Coral nocturno"
-   ───────────────────────────────────────────── */
+/* Nombres heredados del proyecto, apuntando a los tokens de Bloom */
 @theme {
-  --color-bg: #0b0d17;
-  --color-bg-deep: #07080f;
-  --color-surface: #121527;
-  --color-surface-2: #181c33;
-  --color-line: #252a44;
-  --color-line-strong: #343a5c;
+  --color-bg: var(--color-paper);
+  --color-surface: var(--color-sheet);
+  --color-surface-2: var(--color-paper-2);
+  --color-line: var(--color-rule);
+  --color-fg: var(--color-ink);
+  --color-subtle: var(--color-muted);
+  --color-whatsapp: oklch(50% 0.13 150);
 
-  --color-fg: #f4f1ec;
-  --color-muted: #a1a5b8;
-  --color-subtle: #8a8fa7;
-
-  --color-accent: #ff6b4a;
-  --color-accent-hover: #ff8466;
-  --color-accent-soft: #ff6b4a1f;
-  --color-amber: #ffc857;
-  --color-whatsapp: #25d366;
-  --color-chat: #0f1a17;
-
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-familjen), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
-  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --animate-settle: settle 600ms var(--ease-out) both;
 
-  --animate-fade-up: fade-up 700ms var(--ease-out-quint) both;
-  --animate-rise: rise 700ms var(--ease-out-quint) both;
-  --animate-blink: blink 1.2s ease-in-out infinite;
-  --animate-float: float 6s ease-in-out infinite;
-
-  @keyframes fade-up {
+  @keyframes settle {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(8px);
     }
     to {
       opacity: 1;
       transform: none;
-    }
-  }
-  /* Solo movimiento (sin opacidad) para el texto principal: no retrasa el LCP */
-  @keyframes rise {
-    from {
-      transform: translateY(10px);
-    }
-    to {
-      transform: none;
-    }
-  }
-  @keyframes blink {
-    0%,
-    80%,
-    100% {
-      opacity: 0.25;
-      transform: translateY(0);
-    }
-    40% {
-      opacity: 1;
-      transform: translateY(-2px);
-    }
-  }
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-8px);
     }
   }
 }
 
-/* ─────────────── BASE ─────────────── */
 @layer base {
-  :root {
-    color-scheme: dark;
-  }
-
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Dos florecimientos fijos y tranquilos (la licencia del género) */
   body {
-    background-color: var(--color-bg);
-    color: var(--color-fg);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(40rem 32rem at 92% 4%, color-mix(in oklab, var(--color-accent) 8%, transparent), transparent 70%),
+      radial-gradient(36rem 30rem at 4% 96%, color-mix(in oklab, var(--color-accent-2) 6%, transparent), transparent 70%);
+    background-attachment: fixed;
   }
 
   h1,
   h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    text-wrap: balance;
-    letter-spacing: -0.025em;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
-
-  ::selection {
-    background: var(--color-accent);
-    color: var(--color-bg);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-    border-radius: 6px;
+  h3 {
+    color: var(--color-ink);
+    line-height: 1.06;
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
   }
 }
 
 /* ─────────────── UTILIDADES ─────────────── */
 @utility press {
-  transition-property: transform, background-color, border-color, color, box-shadow;
-  transition-duration: 160ms;
-  transition-timing-function: var(--ease-out-quart);
+  transition-property: transform, background-color, color, box-shadow;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
   &:active {
-    transform: scale(0.97);
+    transform: translateY(1px);
   }
 }
 
@@ -150,32 +86,97 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Rejilla tenue de fondo */
-@utility bg-grid {
+/* Superficie elevada cálida (nunca con borde y sombra a la vez) */
+@utility sheet {
+  background-color: var(--color-sheet);
+  box-shadow: var(--shadow-card);
+}
+
+@utility sheet-lift {
+  background-color: var(--color-sheet);
+  box-shadow: var(--shadow-lift);
+}
+
+/* La rejilla del medio: una línea de tiempo, se desvanece desde el escenario */
+@utility timegrid {
+  --beat: 40px;
+  --row: 56px;
+  background-color: var(--color-sheet);
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, var(--grid-bar) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-beat) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-16) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-row) 1px, transparent 1px);
+  background-size:
+    calc(var(--beat) * 4) 100%,
+    var(--beat) 100%,
+    calc(var(--beat) / 4) 100%,
+    100% var(--row);
 }
 
-/* Borde con degradado suave para tarjetas */
-@utility card-surface {
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01)),
-    var(--color-surface);
+@utility grid-fade {
+  background-image:
+    linear-gradient(to right, var(--grid-beat) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-row) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(closest-side, black, transparent);
+}
+
+/* Clip de una pista: tono de carril, filo interior y borde superior iluminado */
+@utility clip {
+  --c: var(--lane-1);
+  border-radius: var(--radius-clip);
+  background: linear-gradient(
+    color-mix(in oklab, var(--c) 14%, var(--color-sheet)),
+    color-mix(in oklab, var(--c) 24%, var(--color-sheet))
+  );
   box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.06),
-    inset 0 1px 0 0 rgb(255 255 255 / 0.05),
-    0 1px 2px rgb(0 0 0 / 0.3),
-    0 12px 32px -12px rgb(0 0 0 / 0.5);
+    inset 0 0 0 1px color-mix(in oklab, var(--c) 38%, transparent),
+    inset 0 1px 0 var(--hi);
 }
 
-/* Texto con degradado coral → ámbar */
-@utility text-gradient {
-  background: linear-gradient(100deg, var(--color-accent) 10%, #ff9a5a 55%, var(--color-amber) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Píldora de hoja: el control secundario */
+@utility pill {
+  border-radius: var(--radius-pill);
+  background-color: var(--color-sheet);
+  box-shadow:
+    0 0 0 1px var(--shade-1),
+    0 8px 18px -10px var(--shade-2),
+    inset 0 1px 0 var(--hi);
+}
+
+/* Botón principal: tapón de goma en un bisel */
+.rec {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, var(--bezel), var(--color-paper-3));
+  box-shadow:
+    inset 0 2px 3px var(--shade-2),
+    0 1px 0 var(--hi);
+}
+.rec__cap {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-accent-ink);
+  background: radial-gradient(120% 110% at 50% 18%, var(--rubber-hi), var(--rubber) 48%, var(--rubber-lo));
+  box-shadow:
+    inset 0 1px 0.5px var(--hi),
+    0 5px 9px -3px var(--shade-3);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+.group:active .rec__cap {
+  transform: translateY(1px);
+}
+
+/* Hueco de dato que falta */
+.fill {
+  padding: 0 0.25em;
+  border: 1px dashed color-mix(in oklch, var(--color-muted) 70%, transparent);
+  border-radius: 3px;
+  color: var(--color-muted);
 }
 
 /* Botón de WhatsApp: sube cuando el banner de cookies está abierto en móvil */

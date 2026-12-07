@@ -6,29 +6,32 @@ import type { IconName } from "@/components/ui/icon";
 
 /* ─────────────── HERO ─────────────── */
 export const hero = {
-  badge: "Atención con IA para pymes y negocios locales",
-  titleStart: "Tu negocio atiende, reserva y vende",
-  titleHighlight: "aunque tú no estés",
-  description:
-    "Creamos webs y asistentes con inteligencia artificial que responden a tus clientes al instante por WhatsApp, Instagram, teléfono y tu web. Tú te centras en tu trabajo; ellos, en no perder ni una oportunidad.",
+  title: "Tu negocio atiende aunque tú no estés",
+  description: "Webs y asistentes con IA que contestan a tus clientes al instante.",
   primaryCta: { label: "Pide tu demo gratis", href: "/#contacto" },
   secondaryCta: { label: "Ver servicios", href: "/#servicios" },
-  reassurance: ["Demo gratuita", "Sin permanencia", "Listo en 2-4 semanas"],
 };
 
 /** Conversación animada del móvil del hero. */
 export const heroChat = {
   contactName: "Clínica Dental Sonrisa",
-  contactStatus: "Asistente virtual · en línea",
+  contactStatus: "Asistente virtual en línea",
+  channel: "WhatsApp",
   messages: [
     { from: "user", text: "Hola! Tenéis cita mañana para una limpieza?", time: "22:47" },
     { from: "bot", text: "¡Hola, Marta! 😊 Sí, mañana tenemos hueco a las 10:30 y a las 17:00. ¿Cuál te viene mejor?", time: "22:47" },
     { from: "user", text: "A las 17:00 perfecto", time: "22:48" },
     { from: "bot", text: "¡Hecho! ✅ Cita confirmada mañana a las 17:00 con la Dra. López. Te recordaré la cita por la mañana.", time: "22:48" },
   ] as { from: "user" | "bot"; text: string; time: string }[],
-  floatingCards: {
-    response: { label: "Tiempo de respuesta", value: "3 s" },
-    lead: { label: "Nueva cita agendada", value: "Fuera de horario" },
+  /** Agenda de mañana: la cita que reserva el asistente aparece al final de la conversación. */
+  agenda: {
+    label: "Agenda de mañana",
+    hours: ["9", "10", "11", "12", "13", "16", "17", "18", "19"],
+    /** Horas ocupadas de ejemplo (índices de `hours`). */
+    busy: [0, 2, 3, 5, 7],
+    /** Huecos ofrecidos por el asistente (índices de `hours`). */
+    offered: [1, 6],
+    booked: { index: 6, title: "Marta, limpieza", note: "Nueva cita agendada fuera de horario" },
   },
 };
 
@@ -68,11 +71,13 @@ export const processSection = {
   title: "De la primera llamada a tu bot funcionando, en 4 pasos",
   description: "Un proceso claro, con plazos cerrados y sin tecnicismos. Siempre sabrás en qué punto estamos.",
   steps: [
-    { icon: "search", title: "Análisis", duration: "Semana 1", description: "Conocemos tu negocio, tus clientes y qué tareas te roban más tiempo. Te proponemos la solución y un presupuesto cerrado." },
-    { icon: "pen-line", title: "Diseño", duration: "Semana 1-2", description: "Diseñamos la web y las conversaciones del asistente con tu tono de marca. Lo revisas y lo ajustamos hasta que te encante." },
-    { icon: "code", title: "Desarrollo", duration: "Semana 2-4", description: "Lo construimos, lo entrenamos con tu información y lo conectamos con tus herramientas: agenda, CRM, tienda…" },
-    { icon: "rocket", title: "Lanzamiento y soporte", duration: "Siempre", description: "Lo ponemos en marcha, formamos a tu equipo y seguimos mejorándolo cada mes con datos reales." },
-  ] as { icon: IconName; title: string; duration: string; description: string }[],
+    { icon: "search", title: "Análisis", duration: "Semana 1", weeks: [1, 1], description: "Conocemos tu negocio, tus clientes y qué tareas te roban más tiempo. Te proponemos la solución y un presupuesto cerrado." },
+    { icon: "pen-line", title: "Diseño", duration: "Semana 1-2", weeks: [1, 2], description: "Diseñamos la web y las conversaciones del asistente con tu tono de marca. Lo revisas y lo ajustamos hasta que te encante." },
+    { icon: "code", title: "Desarrollo", duration: "Semana 2-4", weeks: [2, 4], description: "Lo construimos, lo entrenamos con tu información y lo conectamos con tus herramientas: agenda, CRM, tienda…" },
+    { icon: "rocket", title: "Lanzamiento y soporte", duration: "Siempre", weeks: [5, 5], description: "Lo ponemos en marcha, formamos a tu equipo y seguimos mejorándolo cada mes con datos reales." },
+  ] as { icon: IconName; title: string; duration: string; weeks: [number, number]; description: string }[],
+  /** Columnas de la línea de tiempo del proceso. La 5 es "después del lanzamiento". */
+  weekLabels: ["Semana 1", "Semana 2", "Semana 3", "Semana 4", "Después"],
 };
 
 /* ─────────────── CASOS POR SECTOR ─────────────── */
@@ -241,19 +246,19 @@ export const testimonialsSection = {
     {
       quote: "Antes perdíamos llamadas cada vez que estábamos con un paciente. Ahora el asistente da las citas solo y la agenda está llena. Es como tener una recepcionista más.",
       name: "Laura Martín",
-      role: "Directora · Clínica de fisioterapia",
+      role: "Directora de una clínica de fisioterapia",
       city: "Valencia",
     },
     {
       quote: "El bot de WhatsApp gestiona casi todas las reservas, incluso de madrugada. Nos ha quitado un montón de trabajo durante el servicio.",
       name: "Javier Ortega",
-      role: "Propietario · Restaurante",
+      role: "Propietario de un restaurante",
       city: "Sevilla",
     },
     {
       quote: "Nos hicieron la web nueva y un asistente que filtra a los interesados. Ahora solo hacemos visitas con gente que de verdad quiere comprar.",
       name: "Carmen Ruiz",
-      role: "Gerente · Inmobiliaria",
+      role: "Gerente de una inmobiliaria",
       city: "Málaga",
     },
   ],

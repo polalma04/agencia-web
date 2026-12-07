@@ -1,43 +1,65 @@
 import { processSection } from "@/content/home";
 import { Container } from "@/components/ui/container";
-import { Icon } from "@/components/ui/icon";
-import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
 
+/**
+ * Cómo trabajamos, contado sobre la rejilla de semanas: cada paso es un clip
+ * que ocupa las semanas que dura (los datos de `weeks` en el contenido).
+ */
 export function Process() {
+  const { steps, weekLabels } = processSection;
+  const lanes = ["var(--lane-1)", "var(--lane-3)", "var(--lane-2)", "var(--lane-4)"];
   return (
-    <section id="proceso" aria-labelledby="proceso-title" className="relative py-20 sm:py-28">
+    <section id="proceso" aria-labelledby="proceso-title" className="py-[var(--section-gap-s)]">
       <Container>
-        <SectionHeading
-          id="proceso-title"
-          eyebrow={processSection.eyebrow}
-          title={processSection.title}
-          description={processSection.description}
-        />
+        <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-8">
+          <h2 id="proceso-title" className="lg:col-span-6">
+            {processSection.title}
+          </h2>
+          <p className="lead text-ink-2 lg:col-span-5 lg:col-start-8">{processSection.description}</p>
+        </div>
 
-        <ol className="relative mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {/* Línea que une los pasos (escritorio) */}
-          <div
-            aria-hidden="true"
-            className="absolute top-7 right-[12%] left-[12%] hidden h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent lg:block"
-          />
-          {processSection.steps.map((step, i) => (
-            <Reveal as="li" key={step.title} delay={i * 0.08} className="relative">
-              <div className="relative z-10 mx-auto grid size-14 place-items-center rounded-2xl bg-surface-2 text-accent shadow-[inset_0_0_0_1px_rgb(255_107_74/0.3),0_0_0_6px_var(--color-bg)] lg:mx-0">
-                <Icon name={step.icon} size={22} />
-              </div>
-              <div className="mt-5 h-[calc(100%-4.75rem)] rounded-3xl card-surface p-6 text-center lg:text-left">
-                <p className="flex items-center justify-center gap-2 font-mono text-[11px] tracking-[0.12em] text-subtle uppercase lg:justify-start">
-                  <span className="text-accent">0{i + 1}</span>
-                  <span aria-hidden="true">·</span>
-                  {step.duration}
-                </p>
-                <h3 className="mt-3 text-xl font-bold">{step.title}</h3>
-                <p className="mt-2.5 text-[0.95rem] leading-relaxed text-muted">{step.description}</p>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+        <div className="sheet mt-16 overflow-hidden rounded-card">
+          {/* Regla de semanas (solo escritorio) */}
+          <div className="hidden grid-cols-[minmax(0,5fr)_minmax(0,7fr)] border-b border-rule lg:grid">
+            <span className="px-8 py-4 text-sm text-muted">Paso</span>
+            <div className="grid grid-cols-5">
+              {weekLabels.map((w) => (
+                <span key={w} className="border-l border-rule px-4 py-4 text-sm text-muted">
+                  {w}
+                </span>
+              ))}
+            </div>
+          </div>
+          <ol className="grid">
+            {steps.map((step, i) => (
+              <li
+                key={step.title}
+                className="grid border-b border-rule last:border-b-0 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+              >
+                <div className="flex flex-col gap-2 px-6 py-7 sm:px-8">
+                  <h3>
+                    {i + 1}. {step.title}
+                  </h3>
+                  <p className="text-ink-2">{step.description}</p>
+                  <p className="text-sm text-muted lg:hidden">{step.duration}</p>
+                </div>
+                <div className="timegrid relative hidden grid-cols-5 items-center [--beat:calc(100%/5)] [--row:100%] lg:grid">
+                  <span
+                    className="clip mx-2 flex h-12 items-center px-4 text-sm font-medium text-ink"
+                    style={
+                      {
+                        "--c": lanes[i % lanes.length],
+                        gridColumn: `${step.weeks[0]} / ${step.weeks[1] + 1}`,
+                      } as React.CSSProperties
+                    }
+                  >
+                    {step.duration}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Container>
     </section>
   );

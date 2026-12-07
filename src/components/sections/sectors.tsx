@@ -1,16 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, m } from "framer-motion";
-import { Check } from "lucide-react";
 import { sectorsSection } from "@/content/home";
 import { Container } from "@/components/ui/container";
-import { Icon } from "@/components/ui/icon";
-import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { cn } from "@/lib/cn";
 
-/** Pestañas accesibles (flechas izquierda/derecha, Inicio, Fin). */
+/*
+ * Selector por sector. Las citas y los porcentajes de ejemplo de cada sector
+ * siguen en src/content/home.ts, pero no se muestran: no son datos reales.
+ */
 export function Sectors() {
   const [active, setActive] = useState(0);
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
@@ -30,110 +28,72 @@ export function Sectors() {
   };
 
   return (
-    <section id="sectores" aria-labelledby="sectores-title" className="relative py-20 sm:py-28">
+    <section id="sectores" aria-labelledby="sectores-title" className="bg-paper-2 py-[var(--section-gap-s)]">
       <Container>
-        <SectionHeading
-          id="sectores-title"
-          eyebrow={sectorsSection.eyebrow}
-          title={sectorsSection.title}
-          description={sectorsSection.description}
-        />
+        <div className="flex flex-col gap-4">
+          <h2 id="sectores-title">{sectorsSection.title}</h2>
+          <p className="lead text-ink-2">{sectorsSection.description}</p>
+        </div>
 
-        <Reveal delay={0.1} className="mt-12">
-          <div
-            role="tablist"
-            aria-label="Sectores"
-            onKeyDown={onKeyDown}
-            className="mx-auto grid max-w-md grid-cols-2 gap-1 rounded-3xl bg-white/[0.04] p-1.5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)] sm:flex sm:w-fit sm:max-w-full sm:rounded-full"
-          >
-            {list.map((s, i) => (
-              <button
-                key={s.id}
-                ref={(el) => {
-                  tabsRef.current[i] = el;
-                }}
-                id={`tab-${s.id}`}
-                role="tab"
-                type="button"
-                aria-selected={i === active}
-                aria-controls={`panel-${s.id}`}
-                tabIndex={i === active ? 0 : -1}
-                onClick={() => setActive(i)}
-                className={cn(
-                  "relative flex h-11 shrink-0 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium transition-colors duration-200 sm:px-5",
-                  i === active ? "text-bg" : "text-muted hover:text-fg",
-                )}
-              >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute inset-0 rounded-full bg-fg transition-[opacity,transform] duration-200 ease-out",
-                    i === active ? "scale-100 opacity-100" : "scale-95 opacity-0",
-                  )}
-                />
-                <span className="relative flex items-center gap-2">
-                  <Icon name={s.icon} size={16} />
-                  {s.label}
-                </span>
-              </button>
+        <div
+          role="tablist"
+          aria-label="Sectores"
+          onKeyDown={onKeyDown}
+          className="mt-12 grid grid-cols-2 gap-1 rounded-card bg-paper-3 p-1 sm:inline-grid sm:grid-cols-4 sm:rounded-pill"
+        >
+          {list.map((s, i) => (
+            <button
+              key={s.id}
+              ref={(el) => {
+                tabsRef.current[i] = el;
+              }}
+              id={`tab-${s.id}`}
+              role="tab"
+              type="button"
+              aria-selected={i === active}
+              aria-controls={`panel-${s.id}`}
+              tabIndex={i === active ? 0 : -1}
+              onClick={() => setActive(i)}
+              className={cn(
+                "min-h-11 rounded-pill px-5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-[var(--dur-short)]",
+                i === active ? "pill text-ink" : "text-ink-2 hover:text-ink",
+              )}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+
+        <div
+          key={sector.id}
+          id={`panel-${sector.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${sector.id}`}
+          tabIndex={0}
+          className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-8"
+        >
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <h3 className="text-[length:var(--text-2xl)] leading-[1.1]">{sector.title}</h3>
+            <dl className="flex flex-col gap-2">
+              <dt className="text-sm text-muted">Canales</dt>
+              <dd className="m-0 flex flex-wrap gap-2">
+                {sector.channels.map((c) => (
+                  <span key={c} className="rounded-pill bg-sheet px-3 py-1 text-sm text-ink-2">
+                    {c}
+                  </span>
+                ))}
+              </dd>
+            </dl>
+          </div>
+          <ul className="border-t border-rule lg:col-span-7">
+            {sector.tasks.map((task, i) => (
+              <li key={task} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-b border-rule py-5 text-lg text-ink">
+                <span className="text-sm leading-7 text-muted tabular">{i + 1}</span>
+                {task}
+              </li>
             ))}
-          </div>
-
-          <div className="mt-8">
-            <AnimatePresence mode="wait" initial={false}>
-              <m.div
-                key={sector.id}
-                id={`panel-${sector.id}`}
-                role="tabpanel"
-                aria-labelledby={`tab-${sector.id}`}
-                tabIndex={0}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
-                transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-                className="grid gap-4 rounded-[2rem] card-surface p-4 sm:p-5 lg:grid-cols-[1fr_1.2fr]"
-              >
-                <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-accent/[0.14] via-surface-2 to-surface-2 p-6 sm:p-8">
-                  <div aria-hidden="true" className="absolute -right-6 -bottom-6 text-accent/10">
-                    <Icon name={sector.icon} size={180} strokeWidth={1.2} />
-                  </div>
-                  <div className="relative">
-                    <h3 className="text-2xl font-bold sm:text-3xl">{sector.title}</h3>
-                    <p className="mt-4 text-lg leading-snug text-fg/85 italic">{sector.quote}</p>
-                  </div>
-                  <div className="relative mt-10">
-                    <p className="font-display text-5xl font-extrabold tracking-tight text-accent">{sector.metric.value}</p>
-                    <p className="mt-1 text-sm text-muted">
-                      {sector.metric.label}
-                      <span className="text-subtle"> · {sectorsSection.metricNote}</span>
-                    </p>
-                  </div>
-                </div>
-                <div className="p-2 sm:p-4">
-                  <p className="font-mono text-[11px] tracking-[0.14em] text-subtle uppercase">Tu asistente se encarga de</p>
-                  <ul className="mt-5 grid gap-3">
-                    {sector.tasks.map((task) => (
-                      <li key={task} className="flex items-start gap-3 rounded-2xl bg-white/[0.025] p-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.05)]">
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent text-bg">
-                          <Check size={12} strokeWidth={3} aria-hidden="true" />
-                        </span>
-                        <span className="leading-snug">{task}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-6 flex flex-wrap items-center gap-2">
-                    <span className="text-sm text-muted">Canales:</span>
-                    {sector.channels.map((c) => (
-                      <span key={c} className="rounded-full bg-white/[0.05] px-3 py-1 text-xs font-medium text-fg">
-                        {c}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </m.div>
-            </AnimatePresence>
-          </div>
-        </Reveal>
+          </ul>
+        </div>
       </Container>
     </section>
   );

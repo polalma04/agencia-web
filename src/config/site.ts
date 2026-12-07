@@ -48,7 +48,7 @@ export const siteConfig = {
     region: "Comunidad de Madrid",
     country: "ES",
     /** Horario de atención humana (el bot está 24/7). */
-    hours: "L-V · 9:00 – 19:00",
+    hours: "De lunes a viernes, de 9:00 a 19:00",
   },
 
   whatsapp: {

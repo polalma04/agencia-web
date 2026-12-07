@@ -1,0 +1,35 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Narrative Workflow",
+  "theme": "bloom",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "Settled",
+  "nav": "floating pill",
+  "footer": "statement",
+  "imagery": "the product",
+  "photos": [],
+  "entry": "src/app/globals.css",
+  "sections": [
+   "Hero",
+   "Showcase (demo)",
+   "Rows (services)",
+   "Timeline (process)",
+   "Switcher (sectors)",
+   "Grid (pricing)",
+   "Rows (faq)",
+   "Form (contact)",
+   "Footer"
+  ],
+  "signature": "WhatsApp conversation on a time grid ending as a booked agenda slot",
+  "waived": [
+   "37",
+   "39b",
+   "44c"
+  ],
+  "prompt": "digital agency for small local businesses",
+  "date": "2026-12-07"
+ }
+]

@@ -7,7 +7,7 @@ import { CircleCheck, LoaderCircle } from "lucide-react";
 import { formEndpoint, siteConfig } from "@/config/site";
 import { contactForm as t } from "@/content/ui";
 import { services } from "@/content/services";
-import { Button, ButtonArrow } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
 type Values = { name: string; email: string; phone: string; service: string; message: string; privacy: boolean };
@@ -27,7 +27,7 @@ function validate(v: Values): Errors {
 }
 
 const inputBase =
-  "w-full rounded-2xl bg-white/[0.04] px-4 text-[16px] text-fg shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)] transition-[box-shadow,background-color] duration-150 placeholder:text-subtle hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18)] focus:bg-white/[0.06] focus:shadow-[inset_0_0_0_1.5px_var(--color-accent)] focus:outline-none sm:text-[15px]";
+  "w-full rounded-inner border border-muted/70 bg-paper px-4 text-base text-ink outline-2 -outline-offset-3 outline-transparent transition-colors duration-[var(--dur-short)] placeholder:text-muted hover:border-ink-2 focus-visible:outline-focus aria-[invalid=true]:border-error";
 
 /**
  * Formulario de contacto.
@@ -109,7 +109,7 @@ export function ContactForm({ className }: { className?: string }) {
 
   const fieldError = (key: keyof Values) =>
     touched[key] && errors[key] ? (
-      <p id={`${id}-${key}-error`} className="mt-1.5 text-[13px] text-[#ff9b85]">
+      <p id={`${id}-${key}-error`} className="mt-1.5 text-sm text-error">
         {errors[key]}
       </p>
     ) : null;
@@ -117,23 +117,23 @@ export function ContactForm({ className }: { className?: string }) {
   const describedBy = (key: keyof Values) => (touched[key] && errors[key] ? `${id}-${key}-error` : undefined);
 
   return (
-    <div className={cn("relative rounded-[1.75rem] card-surface p-6 sm:p-8", className)}>
+    <div className={cn("sheet-lift relative rounded-card p-6 sm:p-10", className)}>
       <AnimatePresence mode="wait" initial={false}>
         {status === "success" ? (
           <m.div
             key="ok"
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             role="status"
             className="flex min-h-[28rem] flex-col items-center justify-center text-center"
           >
-            <span className="grid size-16 place-items-center rounded-full bg-accent-soft text-accent">
+            <span className="grid size-16 place-items-center rounded-pill bg-paper-2 text-accent">
               <CircleCheck size={30} aria-hidden="true" />
             </span>
-            <h3 className="mt-6 text-2xl font-bold">{t.success.title}</h3>
-            <p className="mt-3 max-w-sm text-muted">{t.success.description}</p>
+            <h3 className="mt-6">{t.success.title}</h3>
+            <p className="mt-3 max-w-sm text-ink-2">{t.success.description}</p>
             <Button variant="secondary" className="mt-8" onClick={() => setStatus("idle")}>
               {t.success.again}
             </Button>
@@ -149,14 +149,14 @@ export function ContactForm({ className }: { className?: string }) {
             onSubmit={onSubmit}
             aria-describedby={`${id}-desc`}
           >
-            <h3 className="text-2xl font-bold">{t.title}</h3>
-            <p id={`${id}-desc`} className="mt-2 text-sm text-muted">
+            <h3>{t.title}</h3>
+            <p id={`${id}-desc`} className="mt-2 text-ink-2">
               {t.description}
             </p>
 
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor={`${id}-name`} className="mb-1.5 block text-sm font-medium">
+                <label htmlFor={`${id}-name`} className="mb-1.5 block text-sm font-medium text-ink">
                   {t.fields.name.label}
                 </label>
                 <input
@@ -174,7 +174,7 @@ export function ContactForm({ className }: { className?: string }) {
                 {fieldError("name")}
               </div>
               <div>
-                <label htmlFor={`${id}-email`} className="mb-1.5 block text-sm font-medium">
+                <label htmlFor={`${id}-email`} className="mb-1.5 block text-sm font-medium text-ink">
                   {t.fields.email.label}
                 </label>
                 <input
@@ -194,8 +194,8 @@ export function ContactForm({ className }: { className?: string }) {
                 {fieldError("email")}
               </div>
               <div>
-                <label htmlFor={`${id}-phone`} className="mb-1.5 block text-sm font-medium">
-                  {t.fields.phone.label} <span className="font-normal text-subtle">{t.fields.phone.optional}</span>
+                <label htmlFor={`${id}-phone`} className="mb-1.5 block text-sm font-medium text-ink">
+                  {t.fields.phone.label} <span className="font-normal text-muted">{t.fields.phone.optional}</span>
                 </label>
                 <input
                   id={`${id}-phone`}
@@ -214,7 +214,7 @@ export function ContactForm({ className }: { className?: string }) {
                 {fieldError("phone")}
               </div>
               <div>
-                <label htmlFor={`${id}-service`} className="mb-1.5 block text-sm font-medium">
+                <label htmlFor={`${id}-service`} className="mb-1.5 block text-sm font-medium text-ink">
                   {t.fields.service.label}
                 </label>
                 <div className="relative">
@@ -226,13 +226,13 @@ export function ContactForm({ className }: { className?: string }) {
                     onBlur={() => blur("service")}
                     aria-invalid={!!(touched.service && errors.service)}
                     aria-describedby={describedBy("service")}
-                    className={cn(inputBase, "h-12 appearance-none pr-10", !values.service && "text-subtle")}
+                    className={cn(inputBase, "h-12 appearance-none pr-10", !values.service && "text-muted")}
                   >
                     <option value="" disabled>
                       {t.fields.service.placeholder}
                     </option>
                     {t.fields.service.options.map((o) => (
-                      <option key={o} value={o} className="bg-surface text-fg">
+                      <option key={o} value={o}>
                         {o}
                       </option>
                     ))}
@@ -244,7 +244,7 @@ export function ContactForm({ className }: { className?: string }) {
                 {fieldError("service")}
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor={`${id}-message`} className="mb-1.5 block text-sm font-medium">
+                <label htmlFor={`${id}-message`} className="mb-1.5 block text-sm font-medium text-ink">
                   {t.fields.message.label}
                 </label>
                 <textarea
@@ -272,19 +272,20 @@ export function ContactForm({ className }: { className?: string }) {
             </div>
 
             <div className="mt-5">
-              <label className="flex cursor-pointer items-start gap-3 text-sm text-muted">
+              <label className="flex cursor-pointer items-start gap-3 text-sm text-ink-2">
                 <input
                   id={`${id}-privacy`}
+                  name="privacy"
                   type="checkbox"
                   checked={values.privacy}
                   onChange={(e) => set("privacy", e.target.checked)}
                   aria-invalid={!!(touched.privacy && errors.privacy)}
                   aria-describedby={describedBy("privacy")}
-                  className="mt-0.5 size-5 shrink-0 cursor-pointer rounded accent-[#ff6b4a]"
+                  className="mt-0.5 size-5 shrink-0 cursor-pointer rounded accent-accent"
                 />
                 <span>
                   {t.fields.privacy.before}{" "}
-                  <Link href="/privacidad" className="text-fg underline decoration-white/30 underline-offset-2 hover:decoration-accent">
+                  <Link href="/privacidad" className="whitespace-nowrap text-accent underline underline-offset-2">
                     {t.fields.privacy.link}
                   </Link>
                   .
@@ -300,18 +301,15 @@ export function ContactForm({ className }: { className?: string }) {
                   {t.sending}
                 </>
               ) : (
-                <>
-                  {t.submit}
-                  <ButtonArrow />
-                </>
+                t.submit
               )}
             </Button>
 
             <div aria-live="polite">
-              {status === "error" && <p className="mt-4 rounded-xl bg-[#ff6b4a]/10 p-3 text-sm text-[#ffb3a3]">{t.error}</p>}
+              {status === "error" && <p className="mt-4 rounded-inner bg-paper-2 p-3 text-sm text-error">{t.error}</p>}
             </div>
-            {!formEndpoint && <p className="mt-4 text-xs text-subtle">{t.notConfigured}</p>}
-            <p className="mt-4 text-xs leading-relaxed text-subtle">{t.legalNote}</p>
+            {!formEndpoint && <p className="mt-4 text-sm text-muted">{t.notConfigured}</p>}
+            <p className="mt-4 text-sm leading-relaxed text-muted">{t.legalNote}</p>
           </m.form>
         )}
       </AnimatePresence>
